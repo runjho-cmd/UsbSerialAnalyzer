@@ -28,7 +28,14 @@ jobs:
             rm -f gradle.zip
           fi
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          for i in 1 2 3; do
+            if ./gradlew assembleDebug --no-daemon --refresh-dependencies; then
+              exit 0
+            fi
+            echo "Attempt $i failed, waiting before retry..."
+            sleep 20
+          done
+          exit 1
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
