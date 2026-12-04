@@ -19,10 +19,13 @@ jobs:
           java-version: "17"
           distribution: "temurin"
 
-      - name: Build Debug APK
+      - name: Prepare Gradle 8.7 and Build APK
         run: |
           if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.7
+            curl -fsSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
+            unzip -q gradle.zip -d /tmp/gradle
+            /tmp/gradle/gradle-8.7/bin/gradle wrapper --gradle-version 8.7 --distribution-type bin
+            rm -rf gradle.zip /tmp/gradle
           fi
           chmod +x gradlew
           ./gradlew assembleDebug
